@@ -50,14 +50,36 @@ export default function LoginPage() {
     });
   }, []);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (username === "admin" && password === "password123") {
-      toast.success("Login successful!");
-      setTimeout(() => router.push("/dashboard"), 1500);
-    } else {
-      toast.error("Invalid username or password.");
+    try {
+      const response = await fetch("http://localhost:5000/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: username,
+          password: password,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        // Store token and user info
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
+        
+        toast.success(`Welcome back, ${data.user.firstName}!`);
+        setTimeout(() => router.push("/dashboard"), 1500);
+      } else {
+        toast.error(data.message || "Invalid email or password.");
+      }
+    } catch (error) {
+      toast.error("Connection error. Please ensure the backend server is running.");
+      console.error("Login error:", error);
     }
   };
 
@@ -115,12 +137,12 @@ export default function LoginPage() {
 
             <form onSubmit={handleLogin} className="login-form">
               <div className="input-group">
-                <label>Username</label>
+                <label>Email</label>
                 <div className="input-field">
                   <i className="fa-solid fa-user"></i>
                   <input
-                    type="text"
-                    placeholder="Enter your username"
+                    type="email"
+                    placeholder="Enter your email"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     required
