@@ -36,6 +36,9 @@ export default function LoginPage() {
   const formRef = useRef<HTMLDivElement>(null);
 
   // STATE FOR LOGIN
+  const [role, setRole] = useState<"Registrar" | "VPAA">("Registrar");
+
+  // ✅ ADDED MISSING STATES (THIS FIXES YOUR ERROR)
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
@@ -63,7 +66,13 @@ export default function LoginPage() {
 
     // Floating circles animation
     gsap.to(
-      [circle1Ref.current, circle2Ref.current, circle3Ref.current, circleOutline1Ref.current, circleOutline2Ref.current],
+      [
+        circle1Ref.current,
+        circle2Ref.current,
+        circle3Ref.current,
+        circleOutline1Ref.current,
+        circleOutline2Ref.current,
+      ],
       {
         y: "+=20",
         repeat: -1,
@@ -99,14 +108,28 @@ export default function LoginPage() {
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
 
-    const validUsername = "admin";
-    const validPassword = "password123";
+    const credentials = {
+      Registrar: { username: "registrar", password: "registrar123" },
+      VPAA: { username: "vpaa", password: "vpaa123" },
+    };
 
-    if (username === validUsername && password === validPassword) {
+    if (
+      username === credentials[role].username &&
+      password === credentials[role].password
+    ) {
       toast.success("Login successful!");
+
+      // ✅ optional reset after success
+      setUsername("");
+      setPassword("");
+
       setTimeout(() => {
-        router.push("/dashboard"); // redirect to dashboard
-      }, 1000); // delay to show toast
+        if (role === "Registrar") {
+          router.push("/registrar-dashboard");
+        } else {
+          router.push("/vpaa-dashboard");
+        }
+      }, 1000);
     } else {
       toast.error("Invalid username or password.");
     }
@@ -132,7 +155,9 @@ export default function LoginPage() {
               </div>
 
               <div className="Head-titles">
-                <h1 className="Head-title1" ref={headTitleRef}>Graduation Management System</h1>
+                <h1 className="Head-title1" ref={headTitleRef}>
+                  Graduation Management System
+                </h1>
                 <div className="yellow-line" ref={yellowLineRef}></div>
                 <p className="subheading" ref={subheadingRef}>
                   Document verification & student tracking portal for the Office of the registrar.
@@ -162,8 +187,27 @@ export default function LoginPage() {
         {/* RIGHT SIDE */}
         <div className="login-right-side" ref={formRef}>
           <div className="login-form-title">
-            <h1 className="login-title">Welcome Back!</h1>  
+            <h1 className="login-title">Welcome Back!</h1>
             <h1 className="login-subtitle">Sign in to your account</h1>
+          </div>
+
+          {/* ROLE TABS */}
+          <div className="role-tabs">
+            <button
+              type="button"
+              className={`role-tab ${role === "Registrar" ? "active" : ""}`}
+              onClick={() => setRole("Registrar")}
+            >
+              REGISTRAR
+            </button>
+
+            <button
+              type="button"
+              className={`role-tab ${role === "VPAA" ? "active" : ""}`}
+              onClick={() => setRole("VPAA")}
+            >
+              VPAA / GRADCOMM
+            </button>
           </div>
 
           <form className="login-form" onSubmit={handleLogin}>
@@ -201,23 +245,17 @@ export default function LoginPage() {
 
             <button type="submit" className="login-button">Sign In</button>
             <hr />
-            <p className="signup-link">Restricted access. Authorized registrar accounts only</p>
+            <p className="signup-link">
+              Restricted access. Authorized registrar accounts only
+            </p>
             <p className="footer">© 2026 GC-GMS. All rights reserved.</p>
           </form>
         </div>
       </div>
 
-      {/* Toastify container */}
       <ToastContainer
         position="top-right"
         autoClose={3000}
-        hideProgressBar={false}
-        newestOnTop={false}
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
         theme="colored"
       />
     </main>

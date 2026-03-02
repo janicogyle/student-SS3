@@ -226,7 +226,7 @@
 }
 
 .login-form-title {
-  padding-bottom: 80px;
+  padding-bottom: 60px;
 }
 
 .login-title {
@@ -356,3 +356,31 @@ label {
   font-weight: 500;
 }
 
+/* ROLE TAB */
+/* ROLE TABS INSERTED */
+.role-tabs {
+  display: flex;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #e0e0e0;
+  width: 650px;
+}
+
+.role-tab {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #999;
+  transition: 0.2s ease;
+}
+
+.role-tab.active {
+  color: #049516;
+  border-bottom: 3px solid #049516;
+}
+
+.role-tab:hover {
+  color: #049516;
+}
