@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const studentImportExportController_1 = require("../controllers/studentImportExportController");
+const auth_1 = require("../middleware/auth");
+const router = (0, express_1.Router)();
+router.use(auth_1.authMiddleware, auth_1.requireRegistrarRole);
+router.get("/export", studentImportExportController_1.exportStudents);
+router.post("/import", studentImportExportController_1.importUploadMiddleware, studentImportExportController_1.importStudents);
+exports.default = router;

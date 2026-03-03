@@ -2,6 +2,8 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import authRoutes from "./routes/authRoutes";
+import studentRoutes from "./routes/studentRoutes";
+import studentImportExportRoutes from "./routes/studentImportExportRoutes";
 import { errorHandler } from "./middleware/errorHandler";
 
 dotenv.config({ path: ".env.dev" });
@@ -16,6 +18,9 @@ app.use(
 app.use(express.json());
 
 app.use("/auth", authRoutes);
+// Mount import/export routes first to keep paths explicit
+app.use("/students", studentImportExportRoutes);
+app.use("/students", studentRoutes);
 
 app.use(errorHandler);
 

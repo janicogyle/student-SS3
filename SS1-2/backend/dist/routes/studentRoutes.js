@@ -1,0 +1,15 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const studentController_1 = require("../controllers/studentController");
+const checklistController_1 = require("../controllers/checklistController");
+const approvalStatusController_1 = require("../controllers/approvalStatusController");
+const auth_1 = require("../middleware/auth");
+const router = (0, express_1.Router)();
+router.use(auth_1.authMiddleware, auth_1.requireRegistrarRole);
+router.get("/:studentNumber/overview", studentController_1.getStudentOverview);
+router.get("/:studentNumber/details", studentController_1.getStudentDetails);
+router.get("/:studentId/checklist", checklistController_1.getChecklist);
+router.patch("/:studentId/checklist", checklistController_1.updateChecklist);
+router.patch("/:studentId/status", approvalStatusController_1.updateApprovalStatus);
+exports.default = router;
