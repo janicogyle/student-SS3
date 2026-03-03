@@ -1,0 +1,612 @@
+/* ─── Dashboard Page Layout ─────────────────────────── */
+.dashboard-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 32px;
+}
+
+.dashboard-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.dashboard-heading {
+  margin: 0;
+  color: #0d8426;
+  font-size: clamp(26px, 2.2vw, 38px);
+  font-weight: 800;
+}
+
+/* ─── College Stat Cards ────────────────────────────── */
+.college-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.college-card {
+  background: #ffffff;
+  border: 1px solid #e2e2e2;
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.college-card-left .college-card-value {
+  margin: 0;
+  font-size: clamp(22px, 1.7vw, 32px);
+  font-weight: 800;
+  color: #1a1b1f;
+  line-height: 1;
+}
+
+.college-card-left .college-card-label {
+  margin: 5px 0 0;
+  font-size: clamp(11px, 0.72vw, 13px);
+  font-weight: 600;
+  color: #6a6b6e;
+}
+
+.college-card-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.college-card-icon.orange  { background: #fde8cc; color: #d97706; }
+.college-card-icon.pink    { background: #fbd4e0; color: #d6336c; }
+.college-card-icon.red     { background: #fcd6d6; color: #c0392b; }
+.college-card-icon.rose    { background: #fce0f0; color: #c2185b; }
+.college-card-icon.purple  { background: #ede0fc; color: #7c3aed; }
+
+/* ─── Middle Row (Preview + Readiness) ─────────────── */
+.dashboard-mid-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.panel {
+  background: #ffffff;
+  border: 1px solid #d8d8d8;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.panel-header {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: clamp(14px, 0.92vw, 16px);
+  font-weight: 800;
+  color: #27282d;
+}
+
+.panel-mark {
+  color: #56ad66;
+  font-size: 18px;
+}
+
+/* Presentation Preview */
+.presentation-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ppt-card {
+  background: linear-gradient(135deg, #059b1e 0%, #06b824 60%, #0dce2e 100%);
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #ffffff;
+  min-height: 110px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ppt-card::after {
+  content: "";
+  position: absolute;
+  right: -10px;
+  bottom: -20px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ppt-card-info {
+  flex: 1;
+}
+
+.ppt-card-college {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.85;
+  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ppt-college-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  display: inline-block;
+}
+
+.ppt-card-name {
+  margin: 0 0 3px;
+  font-size: clamp(16px, 1.1vw, 20px);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.ppt-card-program {
+  margin: 0 0 10px;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.ppt-award-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f0c000;
+  color: #1a1b00;
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ppt-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.18);
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  color: rgba(255,255,255,0.7);
+  flex-shrink: 0;
+}
+
+.ppt-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ppt-btn {
+  min-height: 40px;
+  border-radius: 10px;
+  border: 2px solid #0d9929;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.ppt-btn.download {
+  background: #0d9929;
+  color: #ffffff;
+}
+
+.ppt-btn.download:hover {
+  background: #0b8824;
+}
+
+.ppt-btn.edit {
+  background: #ffffff;
+  color: #0d9929;
+}
+
+.ppt-btn.edit:hover {
+  background: #f0faf2;
+}
+
+/* Graduation Readiness */
+.readiness-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.donut-wrapper {
+  position: relative;
+  width: 150px;
+  height: 150px;
+}
+
+.donut-ring {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: conic-gradient(#059b1e 0% 90%, #f0c000 90% 100%);
+  display: grid;
+  place-items: center;
+}
+
+.donut-inner {
+  width: 106px;
+  height: 106px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+}
+
+.donut-pct {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  color: #1a1b1f;
+}
+
+.readiness-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-self: stretch;
+}
+
+.readiness-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.readiness-stat-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6a6b6e;
+}
+
+.readiness-stat-value {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.readiness-stat-value.approved {
+  color: #059b1e;
+}
+
+.readiness-stat-value.pending {
+  color: #d4a017;
+}
+
+/* ─── Graduating Students Section ──────────────────── */
+.students-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.students-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.students-section-title {
+  margin: 0;
+  font-size: clamp(16px, 1.1vw, 20px);
+  font-weight: 800;
+  color: #1a1b1f;
+}
+
+.college-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.college-tab {
+  min-height: 34px;
+  border-radius: 8px;
+  border: 1px solid #d8d8d8;
+  background: #ffffff;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #4b4d52;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.college-tab:hover {
+  background: #f3f3f3;
+}
+
+.college-tab.active {
+  background: #059b1e;
+  color: #ffffff;
+  border-color: #059b1e;
+}
+
+.students-panel {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #d8d8d8;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.students-panel-header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  border-bottom: 1px solid #e0e0e0;
+  flex-shrink: 0;
+}
+
+.students-panel-icon {
+  color: #56ad66;
+  font-size: 18px;
+}
+
+.students-panel-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: #27282d;
+  flex: 1;
+}
+
+.students-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #d8d8d8;
+  border-radius: 8px;
+  background: #fafafa;
+  padding: 0 10px;
+  height: 36px;
+}
+
+.students-search i {
+  color: #a0a0a5;
+  font-size: 13px;
+}
+
+.students-search input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 13px;
+  width: 160px;
+  color: #27282d;
+}
+
+.students-search input::placeholder {
+  color: #b0b0b5;
+}
+
+.view-all-btn {
+  min-height: 34px;
+  border-radius: 8px;
+  border: 1px solid #d8d8d8;
+  background: #ffffff;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #4b4d52;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.view-all-btn:hover {
+  background: #f3f3f3;
+}
+
+.table-scroll {
+  overflow-y: auto;
+}
+
+.table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #ffffff;
+  text-transform: uppercase;
+  color: #8d8d8d;
+  font-size: clamp(10px, 0.66vw, 11px);
+  letter-spacing: 0.05em;
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e2e2e2;
+  font-weight: 700;
+}
+
+.table-scroll tbody td {
+  border-bottom: 1px solid #f0f0f0;
+  padding: 12px 16px;
+  font-size: clamp(11px, 0.8vw, 13px);
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.table-scroll tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table-scroll tbody tr:hover td {
+  background: #fafafa;
+}
+
+/* Student cell */
+.student-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.student-avatar-sm {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #d2f0d9;
+  color: #0c8a25;
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.student-name-cell .student-name {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1a1b1f;
+}
+
+.student-name-cell .student-email {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: #8a8b8f;
+  font-weight: 500;
+}
+
+/* Award badge */
+.award-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.award-badge.cum-laude {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.award-badge.deans-list {
+  background: #e0edff;
+  color: #1d4ed8;
+}
+
+.award-badge.magna {
+  background: #fce7f3;
+  color: #be185d;
+}
+
+.award-badge.summa {
+  background: #f0fdf4;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+/* Status badge */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.status-badge.approved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-badge.pending {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.status-badge.incomplete {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* Actions button */
+.row-actions-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #6a6b6e;
+  font-size: 16px;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.row-actions-btn:hover {
+  background: #f0f0f0;
+  color: #27282d;
+}
+
+/* ─── Responsive ────────────────────────────────────── */
+@media (max-width: 1400px) {
+  .college-cards-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .college-cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dashboard-mid-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .college-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .college-tabs {
+    flex-wrap: wrap;
+  }
+}

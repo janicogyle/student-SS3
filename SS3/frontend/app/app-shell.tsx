@@ -1,11 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { ReactNode, useEffect, useState } from "react";
 
 type AppShellProps = {
   children: ReactNode;
+};
+
+type UserInfo = {
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  role?: string;
 };
 
 const navItems = [
@@ -17,24 +24,44 @@ const navItems = [
 
 export default function AppShell({ children }: AppShellProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const [isSidebarMinimized, setIsSidebarMinimized] = useState(false);
+  const [user, setUser] = useState<UserInfo | null>(null);
   const noShellRoutes = ["/login"];
   const shouldHideShell = noShellRoutes.some(
     (route) => pathname === route || pathname.startsWith(`${route}/`)
   );
 
+  // Dashboard is now scrollable — no scroll-lock needed
   useEffect(() => {
-    const isDashboardRoute = pathname === "/dashboard" || pathname.startsWith("/dashboard/");
-    document.body.classList.toggle("dashboard-no-page-scroll", isDashboardRoute);
-    document.documentElement.classList.toggle("dashboard-no-page-scroll", isDashboardRoute);
-
-    return () => {
-      document.body.classList.remove("dashboard-no-page-scroll");
-      document.documentElement.classList.remove("dashboard-no-page-scroll");
-    };
+    document.body.classList.remove("dashboard-no-page-scroll");
+    document.documentElement.classList.remove("dashboard-no-page-scroll");
   }, [pathname]);
 
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem("user");
+      if (stored) setUser(JSON.parse(stored));
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    router.push("/login");
+  };
+
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
+  const displayName = user
+    ? `${user.firstName ?? ""} ${user.lastName ?? ""}`.trim() || user.email || "User"
+    : "User Name";
+
+  const initials = user?.firstName
+    ? (user.firstName[0] ?? "") + (user.lastName?.[0] ?? "")
+    : "U";
 
   if (shouldHideShell) {
     return <>{children}</>;
@@ -43,28 +70,57 @@ export default function AppShell({ children }: AppShellProps) {
   return (
     <div className="dashboard-root">
       <header className="top-header">
-        <div className="brand-icon" aria-hidden>
-          <i className="fa-solid fa-graduation-cap" />
+        <button
+          className="header-hamburger"
+          onClick={() => setIsSidebarMinimized((prev) => !prev)}
+          aria-label={isSidebarMinimized ? "Expand sidebar" : "Collapse sidebar"}
+          type="button"
+        >
+          <i className="fa-solid fa-bars" aria-hidden />
+        </button>
+
+        <div className="header-brand">
+          <div className="brand-icon" aria-hidden>
+            <i className="fa-solid fa-graduation-cap" />
+          </div>
+          <div>
+            <p className="brand-title">GC - GMS</p>
+            <p className="brand-subtitle">Graduation Committee System</p>
+          </div>
         </div>
-        <div>
-          <p className="brand-title">GC - GMS</p>
-          <p className="brand-subtitle">Graduation Committee System</p>
+
+        <div className="header-user-area">
+          <div className="header-user-btn">
+            <div className="header-user-avatar" aria-hidden>
+              {initials}
+            </div>
+            <span className="header-user-name">{displayName}</span>
+            <i className="fa-solid fa-chevron-down header-user-caret" aria-hidden />
+          </div>
+          <button
+            className="header-logout-btn"
+            onClick={handleLogout}
+            aria-label="Log out"
+            type="button"
+          >
+            <i className="fa-solid fa-right-from-bracket" aria-hidden />
+          </button>
         </div>
       </header>
 
       <div className={`dashboard-shell ${isSidebarMinimized ? "sidebar-minimized" : ""}`.trim()}>
         <aside className="sidebar">
-          <button
-            className="sidebar-toggle"
-            onClick={() => setIsSidebarMinimized((prev) => !prev)}
-            aria-label={isSidebarMinimized ? "Expand sidebar" : "Minimize sidebar"}
-            type="button"
-          >
-            <i
-              className={`fa-solid ${isSidebarMinimized ? "fa-angles-right" : "fa-angles-left"}`}
-              aria-hidden
-            />
-          </button>
+          {/* User profile section */}
+          <div className="sidebar-profile">
+            <div className="sidebar-avatar" aria-hidden>
+              {initials}
+            </div>
+            {!isSidebarMinimized && (
+              <p className="sidebar-username">GC &ndash; GMS</p>
+            )}
+          </div>
+
+          <div className="sidebar-divider" />
 
           <nav className="nav-menu" aria-label="Dashboard Navigation">
             {navItems.map((item) => {
